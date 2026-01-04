@@ -1,0 +1,58 @@
+{
+  "run": {
+    "symbol": "ES",
+    "years": {
+      "start": 2024,
+      "end": 2025
+    },
+    "data_dir": "C:\\\\repo\\\\data",
+    "outputs_dir": "outputs",
+    "save_debug": true,
+    "save_charts": false,
+    "timeframes": {
+      "signal": [
+        "1d",
+        "1m"
+      ],
+      "execution": "1d"
+    }
+  },
+  "strategy": {
+    "name": "es_daily_ema_and_daily_breakout_v1",
+    "conditions": [
+      {
+        "id": "daily_above_ema_3d",
+        "callable": "bt.conditions.daily_ema_condition:daily_above_ema_n_days",
+        "timeframe": "1d",
+        "params": {
+          "ema_span": 5,
+          "n_days": 3
+        },
+        "align": {
+          "mode": "merge_asof",
+          "shift_bars": 1
+        }
+      },
+      {
+        "id": "daily_first_close_above_prev_high",
+        "callable": "bt.conditions.daily_breakout:first_close_above_prev_high",
+        "timeframe": "1d",
+        "params": {},
+        "align": {
+          "mode": "merge_asof",
+          "shift_bars": 1
+        }
+      }
+    ]
+  },
+  "execution": {
+    "entry_at": "next_open",
+    "qty": 100,
+    "long_only": true,
+    "atr_period": 14,
+    "atr_mult": 2.5,
+    "rr": 2.0,
+    "skip_next_entry_after_exit": true,
+    "contract_multiplier": 50.0
+  }
+}
